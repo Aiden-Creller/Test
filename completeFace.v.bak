@@ -1,0 +1,4 @@
+module completeFace(
+//Check only the bottom 5 slots of the columns, since face cards can't be stacked
+// Check the 3 hold slots
+// If all 4 cards are found on top of the slots, and there's a face card in a hold slot, prompt player
