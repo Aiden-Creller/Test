@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Tue Dec  8 13:32:39 2026
+Quartus Prime Version : 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+Revision Name : ECE_287_Project
+Top-level Entity Name : ECE_287_Project
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 3685
+Total pins : 44
+Total virtual pins : 0
+Total block memory bits : 1,921,062
+Total DSP Blocks : 1
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0
+Total DLLs : 0
