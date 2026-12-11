@@ -1,0 +1,19 @@
+module lfsr (input clk, input rst, output reg [6:0] out);
+
+wire feedback;
+
+    // Maximal length polynomial taps for 8-bit: X^8 + X^6 + X^5 + X^4 + 1
+    // In 0-indexed syntax, these correspond to bits 7, 5, 4, and 3
+    assign feedback = out[7] ^ out[5] ^ out[4] ^ out[3];
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            // Non-zero seed value prevents lock-up in all-zero state
+            out <= 8'h01; 
+        end else begin
+            // Shift left and inject the feedback bit into the LSB
+            out <= {out[6:0], feedback};
+        end
+    end
+
+endmodule

@@ -1,0 +1,35 @@
+module shuffle(input clk, 
+input rst,
+input seed,
+output reg[5:0] deck[0:39]);
+
+reg [5:0] my_deck [0:39];
+reg [5:0] randNum;
+reg [9:0] count = 9'd0;
+wire valid;
+(* ram_init_file = "deck.mif" *) reg [5:0] my_deck [0:39];
+
+
+// Call FLSR using seed, generating numbers between 1 and 39
+// Switch array 0 with number generated 1000 times
+
+always @(posedge clk or negedge rst)
+begin
+	if (rst == 1)
+	begin
+	count = 9'd0;
+	end
+	
+	else
+		begin
+		if (count < 1000 && valid)
+		begin
+		deck[0] <= deck[randNum];
+		end
+	end
+
+end
+
+lfsr rand(clk, rst, randNum, valid);
+
+endmodule
